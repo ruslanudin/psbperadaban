@@ -8,6 +8,7 @@
   --gold-1: #f3cf73;
   --gold-2: #e2a82c;
   --gold-3: #b9831a;
+  --gold-text: #8f6510;
   --gold-grad: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --ivory: #f8f6f0;
@@ -244,7 +245,7 @@
   border-bottom-color: transparent;
 }
 .auth-card label { margin-bottom: 18px; }
-.auth-forgot { margin: -6px 0 20px auto; text-decoration: none; color: var(--gold-3); }
+.auth-forgot { margin: -6px 0 20px auto; text-decoration: none; color: var(--gold-text); }
 .auth-forgot:hover { text-decoration: underline; }
 .google-auth {
   gap: 10px;
@@ -254,7 +255,7 @@
 .google-auth:hover { background: #fafafa; border-color: rgba(10, 42, 78, 0.3); }
 .google-auth__icon { flex: 0 0 auto; }
 .auth-switch { margin: 18px 0 0; }
-.auth-switch button { color: var(--gold-3); }
+.auth-switch button { color: var(--gold-text); }
 .auth-page .portal-status:empty { min-height: 0; margin: 8px 0; }
 .auth-page .portal-back { display: inline-block; margin-top: 6px; color: var(--ink-2); }
 .auth-page .portal-back:hover { color: var(--primary); }
@@ -452,7 +453,7 @@
 .form-summary__intro { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
 .form-summary__block { margin: 0 0 12px; padding: 14px 16px; border: 1px solid rgba(10, 42, 78, 0.1); border-radius: 14px; background: #fcfbf8; }
 .form-summary__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--primary); }
-.form-summary__edit { border: 0; background: none; color: #b8860b; font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
+.form-summary__edit { border: 0; background: none; color: var(--gold-text); font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
 .form-summary dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px 12px; margin: 0; font-size: 13px; }
 .form-summary dt { color: var(--ink-2); }
 .form-summary dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
