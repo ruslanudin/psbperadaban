@@ -1,0 +1,35 @@
+name: Jaga Supabase tetap aktif
+
+# Supabase paket gratis menjeda project yang tidak dipakai sekitar 7 hari.
+# Workflow ini membaca satu baris kosong lewat API publik setiap 3 hari
+# supaya project psb-pesantren-peradaban tidak dijeda lagi.
+# Kunci yang dipakai adalah anon key yang memang sudah publik di
+# supabase-config.js. Karena RLS, permintaan ini tidak bisa melihat data apa pun.
+
+on:
+  schedule:
+    - cron: '17 1 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ping Supabase
+        run: |
+          url=$(grep -o "url: '[^']*'" supabase-config.js | cut -d"'" -f2)
+          key=$(grep -o "anonKey: '[^']*'" supabase-config.js | cut -d"'" -f2)
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "apikey: $key" -H "Authorization: Bearer $key" \
+            "$url/rest/v1/registrations?select=id&limit=1")
+          echo "Supabase menjawab HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase tidak menjawab 200. Kemungkinan project sedang dijeda; buka dashboard Supabase lalu tekan Resume project."
+            exit 1
+          fi
