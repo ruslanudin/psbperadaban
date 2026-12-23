@@ -268,13 +268,23 @@
 
 @media (max-width: 900px) {
   .auth-layout { grid-template-columns: 1fr; }
-  .auth-aside { gap: 18px; padding: 24px 20px 72px; }
-  .auth-aside h2 { font-size: 28px; margin: 14px 0 8px; }
-  .auth-aside__body > p { font-size: 14px; }
+  /* Di HP: panel navy dibuat ringkas, kartu form mulai di bawahnya (tidak menumpuk) */
+  .auth-layout { min-height: 0; }
+  .auth-aside { gap: 14px; padding: 18px 20px 22px; }
+  .auth-aside h2 { font-size: 24px; margin: 12px 0 6px; }
+  .auth-aside__body > p { font-size: 13.5px; line-height: 1.55; max-width: 34ch; }
   .auth-steps, .auth-aside__foot { display: none; }
-  .auth-main { align-items: flex-start; padding: 0 16px 40px; margin-top: -48px; }
+  .auth-main { align-items: flex-start; padding: 16px 14px 40px; margin-top: 0; }
   .auth-page .auth-card { padding: 28px 22px 24px; border-radius: 20px; }
   .auth-page .auth-card h1 { font-size: 26px; }
+}
+@media (max-width: 420px) {
+  .auth-aside__brand img { width: 38px; height: 38px; }
+  .auth-aside__brand strong { font-size: 15px; }
+  .auth-aside__eyebrow { font-size: 10.5px; padding: 5px 10px; }
+  .auth-aside h2 { font-size: 22px; }
+  .auth-page .auth-card { padding: 22px 18px 22px; }
+  .auth-page .auth-card h1 { font-size: 24px; }
 }
 
 /* ============================================================
