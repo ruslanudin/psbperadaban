@@ -422,3 +422,6 @@
 @media (prefers-reduced-motion: reduce) {
   .portal-page * { transition: none !important; }
 }
+
+/* Garis pemisah tidak tampil bila tombol kirim belum tersedia */
+.portal-verification-actions:not(:has(> :not([hidden]))) { display: none; }
