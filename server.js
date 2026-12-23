@@ -90,7 +90,7 @@ const chatbotAnswers = {
   alur:
     'Alur pendaftaran:<br>1. Isi formulir online atau datang ke sekretariat<br>2. Pendaftaran gratis<br>3. Serahkan bukti daftar dan berkas<br>4. Ikuti asesmen<br>5. Ikuti observasi orang tua/wali<br>6. Cek pengumuman resmi di website.',
   program:
-    "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi kurikulum nasional dan pesantren, Tahfidz Al-Qur'an, pembelajaran berbasis proyek, riset sains, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House.",
+    "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi kurikulum nasional dan pesantren, Tahfidz Al-Qur'an, pembelajaran berbasis proyek, riset sains, dan smart school.<br><br>Fasilitasnya meliputi gedung sekolah dua lantai, ruang kelas berproyektor, laboratorium komputer, asrama ikhwan dan akhwat yang terpisah, musholla ikhwan dan akhwat, lapangan serba guna, area agrobisnis, dan guest house. Foto lengkap ada di https://pesantrenperadaban.my.id/pages/fasilitas.html.",
 };
 
 app.get('/api/health', (req, res) => {

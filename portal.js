@@ -217,18 +217,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   function applyRegistrationAccess() {
     updatePortalTitle();
-    const editable = Boolean(registration && editableStatuses.includes(registration.status));
+    // Pendaftar baru (belum ada data) harus bisa langsung mengisi formulir.
+    const editable = !registration || editableStatuses.includes(registration.status);
     const hideApplicationDetails = Boolean(registration && completedStageStatuses.has(registration.status));
     form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = !editable; });
     form.hidden = hideApplicationDetails;
     documentsPanel.hidden = hideApplicationDetails;
     saveRegistration.hidden = !editable;
-    submitVerification.hidden = !editable;
+    submitVerification.hidden = !editable || !registration;
     registrationLockNotice.hidden = editable || !registration || hideApplicationDetails;
     registrationLockNotice.textContent = registration && registration.status === 'terverifikasi'
       ? 'Pendaftaran sudah terverifikasi. Data dan dokumen dapat dilihat sebagai arsip, tetapi tidak dapat diubah.'
       : 'Pendaftaran sedang diproses. Data dan dokumen dikunci sampai admin memberikan instruksi perbaikan.';
-    documentHelpText.textContent = editable
+    documentHelpText.textContent = !registration
+      ? 'Simpan data pendaftaran terlebih dahulu. Setelah tersimpan, kolom unggah dokumen akan muncul di sini.'
+      : editable
       ? 'Pastikan setiap dokumen terbaca dan sesuai ketentuan sebelum dikirim untuk verifikasi.'
       : 'Dokumen tersimpan sebagai arsip. Upload ulang tidak tersedia selama pendaftaran sedang diproses.';
   }

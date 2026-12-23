@@ -1657,3 +1657,6 @@ h1, h2, h3, h4 {
     max-height: 450px;
   }
 }
+/* Tautan di jawaban chatbot */
+.chat-message .chat-link { color: #0a2a4e; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.chat-message .chat-link:hover { color: #b8860b; }
