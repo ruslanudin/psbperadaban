@@ -1128,13 +1128,6 @@ h1, h2, h3, h4 {
   font-weight: 500;
   color: #fff;
 }
-.footer-contact-extra {
-  margin: 14px 0 0 46px;
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
 .quick-links li {
   margin-bottom: 14px;
 }
