@@ -359,3 +359,7 @@
 }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 3px solid rgba(226, 168, 44, 0.7); outline-offset: 3px; }
+
+/* Tautan ke halaman fasilitas situs utama */
+.wave__link { display: inline-block; margin-top: 16px; color: #b8860b; font-weight: 600; font-size: 14px; text-decoration: none; }
+.wave__link:hover { text-decoration: underline; text-underline-offset: 3px; }

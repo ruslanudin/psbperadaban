@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     program: {
-      answer: "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House. Foto fasilitasnya bisa dilihat di <a class=\"chat-link\" href=\"https://pesantrenperadaban.my.id/pages/fasilitas.html\" target=\"_blank\" rel=\"noopener noreferrer\">halaman Fasilitas Pesantren Peradaban</a>.",
+      answer: "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitasnya meliputi gedung sekolah dua lantai, ruang kelas berproyektor, laboratorium komputer, asrama ikhwan dan akhwat yang terpisah, musholla ikhwan dan akhwat, lapangan serba guna, area agrobisnis, dan guest house. Foto fasilitasnya bisa dilihat di <a class=\"chat-link\" href=\"https://pesantrenperadaban.my.id/pages/fasilitas.html\" target=\"_blank\" rel=\"noopener noreferrer\">halaman Fasilitas Pesantren Peradaban</a>.",
       followUps: [
         { id: 'fasilitas', text: 'Fasilitas apa saja yang ada?' },
         { id: 'asrama', text: 'Apakah santri wajib tinggal di asrama?' },
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
       followUps: [{ id: 'wa', text: 'Tanya admin melalui WhatsApp', isWA: true }]
     },
     asrama: {
-      answer: 'Ya, <b>semua santri wajib tinggal di lingkungan pesantren</b> selama mengikuti pendidikan. Ketentuan ini mendukung pembinaan adab, kemandirian, tahfidz, dan kegiatan belajar santri. Pesantren menyediakan asrama putra dan putri beserta ruang belajar, sarana olahraga, klinik/UKS, kantin, dapur umum, dan internet. Foto asrama dan fasilitas lainnya ada di <a class="chat-link" href="https://pesantrenperadaban.my.id/pages/fasilitas.html" target="_blank" rel="noopener noreferrer">halaman Fasilitas Pesantren Peradaban</a>.',
+      answer: 'Ya, <b>semua santri wajib tinggal di lingkungan pesantren</b> selama mengikuti pendidikan. Ketentuan ini mendukung pembinaan adab, kemandirian, tahfidz, dan kegiatan belajar santri. Asrama ikhwan berada di gedung sekolah dua lantai, sedangkan asrama akhwat berada di gedung terpisah. Santri juga memiliki musholla ikhwan dan akhwat serta lapangan serba guna. Foto asrama dan fasilitas lainnya ada di <a class="chat-link" href="https://pesantrenperadaban.my.id/pages/fasilitas.html" target="_blank" rel="noopener noreferrer">halaman Fasilitas Pesantren Peradaban</a>.',
       followUps: [{ id: 'program', text: 'Lihat program dan fasilitas' }]
     },
     jenjang: {
