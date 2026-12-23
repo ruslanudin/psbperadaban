@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     program: {
-      answer: "Program tersedia: SMP, SMA (Boarding), dan Kesetaraan Paket C. Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House.",
+      answer: "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House.",
       followUps: [
         { id: 'asrama', text: 'Apakah santri wajib tinggal di asrama?' },
         { id: 'jenjang', text: 'Jenjang apa saja yang tersedia?' }
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
       followUps: [{ id: 'program', text: 'Lihat program dan fasilitas' }]
     },
     jenjang: {
-      answer: 'Tersedia jenjang <b>SMP</b>, <b>SMA (Boarding)</b>, dan <b>Kesetaraan Paket C</b>. SMP diperuntukkan bagi lulusan SD/MI, sedangkan SMA bagi lulusan SMP/MTs.',
+      answer: 'Tersedia jenjang <b>SMP</b> dan <b>SMA (Boarding)</b>. SMP diperuntukkan bagi lulusan SD/MI, sedangkan SMA bagi lulusan SMP/MTs.',
       followUps: [{ id: 'syarat', text: 'Lihat syarat pendaftaran' }]
     },
     syarat_beasiswa: {
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'biaya', keywords: ['biaya', 'spp', 'wakaf', 'infaq beras', 'uang sekolah'] },
       { id: 'syarat', keywords: ['syarat', 'dokumen', 'berkas', 'rapor', 'akta', 'kartu keluarga', 'kk'] },
       { id: 'alur', keywords: ['alur', 'cara daftar', 'cara mendaftar', 'pendaftaran'] },
-      { id: 'program', keywords: ['program', 'fasilitas', 'paket c', 'jenjang'] },
+      { id: 'program', keywords: ['program', 'fasilitas', 'jenjang'] },
       { id: 'beasiswa', keywords: ['beasiswa', 'kip', 'baznas'] },
       { id: 'tes', keywords: ['tes', 'ujian', 'asesmen', 'seleksi'] },
       { id: 'status', keywords: ['status pendaftaran', 'hasil seleksi', 'pengumuman'] }
