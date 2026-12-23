@@ -15,6 +15,18 @@ alter table public.registrations add constraint registrations_status_check
 check (status in ('draft', 'menunggu_verifikasi', 'perlu_perbaikan', 'terverifikasi', 'menunggu_pembayaran', 'pembayaran_diperiksa', 'pembayaran_lunas', 'siap_ujian', 'sudah_ujian', 'lulus', 'tidak_lulus', 'cadangan', 'daftar_ulang_selesai', 'ditolak'));
 ```
 
+### Wajib: jalankan perbaikan keamanan
+
+Setelah semua file SQL di atas, jalankan juga seluruh isi [supabase-security-fix.sql](./supabase-security-fix.sql) di **SQL Editor**. File ini aman dijalankan ulang dan tidak menghapus data. Isinya:
+
+- pendaftar tidak bisa mengubah kolom `role` (menjadikan dirinya admin);
+- formulir baru dari pendaftar wajib berstatus `draft`, dan kolom milik panitia (catatan, jadwal ujian, akun CBT) hanya bisa diubah admin;
+- satu akun hanya boleh memiliki satu formulir;
+- dokumen hanya bisa ditambah, diganti, atau dihapus selama formulir masih `draft` atau `perlu_perbaikan`;
+- bucket dokumen hanya menerima JPG, PNG, WEBP, dan PDF.
+
+Jika muncul pesan "Ada akun dengan lebih dari satu formulir", sisa perbaikan tetap terpasang. Rapikan dulu formulir ganda tersebut, lalu jalankan file ini sekali lagi.
+
 ## 2. Isi konfigurasi frontend
 
 Salin **Project URL** dan **anon public key** dari menu **Project Settings > API** ke `supabase-config.js`:

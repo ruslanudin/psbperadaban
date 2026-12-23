@@ -27,10 +27,18 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      # Hanya file situs yang diterbitkan. File SQL, server.js, package.json
+      # dan dokumen setup tidak ikut tampil di psb.pesantrenperadaban.my.id.
+      - name: Collect public files
+        run: |
+          mkdir _site
+          cp CNAME *.html *.css *.png *.jpg _site/
+          cp script.js auth.js portal.js admin.js reset-password.js supabase-config.js supabase-client.js _site/
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
