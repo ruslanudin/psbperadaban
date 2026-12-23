@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portal Pendaftar — PSB</title><link rel="icon" type="image/jpeg" href="faviconpp.jpg"><link rel="stylesheet" href="style.css?v=20261223b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="portal.css?v=20261223b"><link rel="stylesheet" href="portal-premium.css?v=20261223e"></head>
+<body class="portal-page applicant-portal">
+  <main class="portal-shell">
+    <header class="portal-header"><div><a class="portal-brand" href="index.html"><img src="logo-192.webp" alt="Logo Pesantren Peradaban" width="48" height="48"><span>Portal Pendaftar</span></a><h1 id="portalTitle">Lengkapi Pendaftaran</h1><p id="portalEmail" aria-live="polite"></p><div class="portal-contact" id="portalContact" hidden><label for="portalWhatsapp">Silakan Isikan <b>Nomor WhatsApp aktif</b> terlebih dahulu</label><div><input id="portalWhatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="081234567890"><button class="btn btn--primary" type="button" id="savePortalContact">Simpan nomor</button></div><small>Nomor ini digunakan admin untuk follow-up pendaftaran.</small><span class="portal-contact-status" id="portalContactStatus" role="status" aria-live="polite"></span></div></div><button class="btn btn--ghost" id="logout" type="button">Keluar</button></header>
+    <div class="portal-grid">
+      <section class="portal-card"><h2 id="registrationSectionTitle">Data Pendaftar</h2><div class="status-summary" id="registrationStatusSummary" role="status" aria-live="polite"></div><div class="result-card" id="resultCard" hidden><div class="result-card__eyebrow">HASIL SELEKSI PSB</div><div class="result-card__badge" id="resultBadge"></div><div class="result-card__brand"><img src="logopp.png" alt="Logo Pesantren Peradaban"><span>Pesantren Peradaban</span></div><div class="result-card__title" id="resultTitle"></div><p class="result-card__message" id="resultMessage"></p><div class="result-card__details"><div><span>Nama pendaftar</span><strong id="resultName"></strong></div><div><span>Nomor pendaftaran</span><strong id="resultNumber"></strong></div><div><span>Program</span><strong id="resultProgram"></strong></div></div><div class="result-card__next" id="resultNext"></div></div><div class="status-message" id="registrationStatusMessage" role="status" aria-live="polite"></div><div class="exam-info" id="examInfo" hidden></div><div class="status-stepper" id="statusStepper" aria-label="Tahapan pendaftaran"></div><div class="registration-lock-notice" id="registrationLockNotice" role="status" hidden></div><div class="revision-note" id="revisionNote" role="alert" hidden></div><form class="portal-form" id="registrationForm" novalidate>
+        <h3 class="full form-section-title"><span>1</span>Data calon santri</h3>
+        <label>Nama Lengkap Calon Siswa/Santri *<input name="nama" required></label>
+        <label>Tempat Lahir *<input name="tempat_lahir" autocomplete="address-level2" required></label>
+        <label>Tanggal Lahir *<input name="tanggal_lahir" type="date" autocomplete="bday" required></label>
+        <label>Agama *<input name="agama" required></label>
+        <fieldset class="full choice-group"><legend>Jenis Kelamin *</legend><label class="choice-option"><input name="jenis_kelamin" type="radio" value="Laki-laki" required> Laki-laki</label><label class="choice-option"><input name="jenis_kelamin" type="radio" value="Perempuan" required> Perempuan</label></fieldset>
+        <label>Asal Sekolah *<input name="asal_sekolah" required></label>
+        <label>Jenjang dan program yang akan diambil *
+          <select name="jenjang" required>
+            <option value="">Pilih jenjang dan program</option>
+            <option>SMP</option>
+            <option>SMA (Boarding)</option>
+          </select>
+        </label>
+        <h3 class="full form-section-title"><span>2</span>Alamat</h3>
+        <label class="full">Alamat Lengkap calon Santri/Siswa (Sesuai Kartu Keluarga)<textarea name="alamat_santri"></textarea></label>
+        <label>Provinsi *
+          <select name="provinsi" id="provinsi" required disabled>
+            <option value="">Memuat provinsi...</option>
+          </select>
+        </label>
+        <label>Kabupaten/Kota *
+          <select name="kabupaten_kota" id="kabupatenKota" required disabled>
+            <option value="">Pilih provinsi terlebih dahulu</option>
+          </select>
+        </label>
+        <label>Kecamatan *
+          <select name="kecamatan" id="kecamatan" required disabled>
+            <option value="">Pilih kabupaten/kota terlebih dahulu</option>
+          </select>
+        </label>
+        <label>Kelurahan/Desa *
+          <select name="kelurahan" id="kelurahan" required disabled>
+            <option value="">Pilih kecamatan terlebih dahulu</option>
+          </select>
+        </label>
+        <label>RT/RW *<input name="alamat_rt_rw" placeholder="04/02" required></label>
+        <p class="full address-region-status" id="addressRegionStatus" role="status" aria-live="polite"></p>
+        <h3 class="full form-section-title"><span>3</span>Kontak &amp; program</h3>
+        <label>Nomor HP/WA Calon Siswa/Santri *<input name="wa_santri" type="tel" autocomplete="tel" required></label>
+        <label>Instagram (opsional)<input name="instagram" placeholder="@username"></label>
+        <label>YouTube (opsional)<input name="youtube" placeholder="Nama kanal atau tautan"></label>
+        <label>TikTok (opsional)<input name="tiktok" placeholder="@username"></label>
+        <label class="full" id="pilihanProgramLabel">Pilihan program/keterangan khusus (opsional)<input name="pilihan_program" id="pilihanProgram"></label>
+        <h3 class="full form-section-title"><span>4</span>Orang tua</h3>
+        <label>Nama Ayah Kandung (awali dengan Alm apabila telah wafat) *<input name="nama_ayah" required></label>
+        <label>Nama Ibu Kandung (awali dengan Almh apabila telah wafat) *<input name="nama_ibu" required></label>
+        <label>Nomor HP/WA Orang Tua *<input name="wa_orangtua" type="tel" required></label>
+        <label class="full">Alamat Lengkap Orang Tua (Sesuai KTP) *<textarea name="alamat_orangtua" required></textarea></label>
+        <h3 class="full form-section-title"><span>5</span>Motivasi &amp; sumber informasi</h3>
+        <label class="full">Memperoleh Informasi SMA Pesantren Peradaban dari mana/siapa? (tuliskan secara detail nama sumber) *<textarea name="sumber_informasi" required></textarea></label>
+        <label class="full">Motivasi Calon Santri mendaftar di Sekolah/Pesantren Ini *<textarea name="motivasi_santri" required></textarea></label>
+        <label class="full">Motivasi Orangtua/Wali calon Santri mendaftar di Sekolah/Pesantren ini *<textarea name="motivasi_orangtua" required></textarea></label>
+        <h3 class="full form-section-title"><span>6</span>Nilai rapor</h3>
+        <fieldset class="full choice-group"><legend>Rata-rata nilai rapor sekolah asal tiap semester, semester 1 sampai 5 *</legend>
+          <div class="grade-grid">
+            <label>Semester 1<input name="nilai_rapor_semester_1" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Semester 2<input name="nilai_rapor_semester_2" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Semester 3<input name="nilai_rapor_semester_3" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Semester 4<input name="nilai_rapor_semester_4" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Semester 5<input name="nilai_rapor_semester_5" type="number" min="0" max="100" step="0.01" required></label>
+          </div>
+        </fieldset>
+        <h3 class="full form-section-title"><span>7</span>Pernyataan</h3>
+        <div class="full payment-note" role="note"><strong>Pendaftaran gratis</strong><p>Formulir dan administrasi awal tidak dipungut biaya. Informasi biaya pendidikan ditetapkan berdasarkan golongan subsidi silang dan disampaikan pada tahap berikutnya.</p></div>
+        <fieldset class="full choice-group"><legend>Dengan ini saya menyatakan dengan sesungguhnya bahwa semua informasi yang disampaikan dalam seluruh dokumen serta lampiran-lampirannya ini adalah benar dan kesatuan yang tidak dapat dipisahkan. Apabila diketemukan dan/atau dibuktikan adanya penipuan/pemalsuan atas informasi yang saya sampaikan, maka saya bersedia dikenakan dan menerima penerapan sanksi. *</legend><label class="choice-option"><input name="pernyataan_setuju" type="radio" value="true" required> Setuju</label><label class="choice-option"><input name="pernyataan_setuju" type="radio" value="false" required> Tidak setuju</label></fieldset>
+        <div class="full portal-actions"><button class="btn btn--ghost" type="submit" id="saveRegistration">Simpan Draft</button></div>
+      </form></section>
+      <aside class="portal-card" id="documentsPanel"><h2>Upload Dokumen</h2><p id="documentHelpText">Simpan data pendaftaran terlebih dahulu sebelum mengunggah berkas.</p><div class="document-list" id="documents"><div class="document-row"><strong>Isi data pendaftaran terlebih dahulu</strong><small>Dokumen tersedia setelah data disimpan.</small></div></div><div class="portal-verification-actions"><button class="btn btn--primary" type="button" id="submitVerification">Kirim untuk Verifikasi</button><div class="portal-status" id="registrationStatus" role="alert" aria-live="assertive" hidden></div></div></aside>
+    </div>
+  </main>
+  <section class="printable-registration" id="printableRegistration" aria-hidden="true">
+    <div class="printable-registration__header"><img src="logopp.png" alt="Logo Pesantren Peradaban"><div><strong>PESANTREN PERADABAN</strong><span>Formulir Pendaftaran Calon Santri Baru</span></div></div>
+    <h1>Formulir Pendaftaran</h1>
+    <div class="printable-registration__grid" id="printableRegistrationGrid"></div>
+    <div class="printable-registration__statement">Dengan ini saya menyatakan bahwa data yang saya isi adalah benar dan dapat dipertanggungjawabkan.</div>
+    <div class="printable-registration__signatures"><div>(________________________)<br>Orang Tua / Wali</div><div>(________________________)<br>Calon Santri</div></div>
+  </section>
+  <dialog class="registration-notice" id="registrationNotice" aria-labelledby="registrationNoticeTitle" aria-describedby="registrationNoticeMessage">
+    <div class="registration-notice__content">
+      <h2 id="registrationNoticeTitle">Informasi pendaftaran</h2>
+      <p id="registrationNoticeMessage"></p>
+      <button class="btn btn--primary" type="button" id="closeRegistrationNotice">Tutup</button>
+    </div>
+  </dialog>
+  <script src="mock-supabase.js"></script><script src="supabase-config.js?v=20261107"></script><script src="supabase-client.js?v=20261107"></script><script src="portal-steps.js?v=20261223e"></script><script src="portal.js?v=20261223e"></script>
+</body>
+</html>
