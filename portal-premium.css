@@ -194,6 +194,8 @@
 }
 
 .auth-main {
+  position: relative;
+  z-index: 1; /* kartu form selalu di atas panel navy, terutama di HP */
   display: flex;
   align-items: center;
   justify-content: center;
