@@ -110,8 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!pilihanProgram) return;
     const prompts = {
       SMP: 'Keterangan kelas atau program khusus (opsional)',
-      'SMA (Boarding)': 'Keterangan minat atau program asrama (opsional)',
-      'Kesetaraan Paket C': 'Keterangan kebutuhan program kesetaraan (opsional)'
+      'SMA (Boarding)': 'Keterangan minat atau program asrama (opsional)'
     };
     pilihanProgramLabel.firstChild.textContent = prompts[form.elements.jenjang.value] || 'Pilihan program/keterangan khusus (opsional)';
   }
@@ -235,6 +234,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   if (registration) {
     Object.entries(registration).forEach(([key, value]) => { if (form.elements[key]) form.elements[key].value = value ?? ''; });
+    const jenjangSelect = form.elements.jenjang;
+    if (registration.jenjang && jenjangSelect.value !== registration.jenjang) {
+      // Program lama yang sudah tidak dibuka (misalnya Paket C) tetap terlihat di formulir pendaftar lama.
+      const legacyOption = document.createElement('option');
+      legacyOption.value = registration.jenjang;
+      legacyOption.textContent = `${registration.jenjang} (data tersimpan)`;
+      jenjangSelect.appendChild(legacyOption);
+      jenjangSelect.value = registration.jenjang;
+    }
     const birthInfo = splitBirthInfo(registration.ttl || '');
     form.elements.tempat_lahir.value = registration.tempat_lahir || birthInfo.place;
     form.elements.tanggal_lahir.value = registration.tanggal_lahir || birthInfo.date;
