@@ -833,6 +833,8 @@ h1, h2, h3, h4 {
   margin-bottom: 18px;
 }
 .wave__row {
+  align-self: stretch;
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
@@ -1174,42 +1176,20 @@ h1, h2, h3, h4 {
   border-color: var(--accent);
 }
 
-.newsletter-form {
-  display: flex;
+.footer-wa-btn {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-}
-.newsletter-form input {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 10px 16px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-  transition: border-color .2s;
-  min-width: 0;
-}
-.newsletter-form input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
-}
-.newsletter-form input:focus {
-  border-color: var(--accent);
-}
-.newsletter-form button {
   background: var(--accent);
   color: var(--primary);
-  border: none;
   border-radius: 8px;
-  padding: 0 16px;
+  padding: 10px 16px;
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 14px;
+  text-decoration: none;
   transition: background .2s;
 }
-.newsletter-form button:hover {
+.footer-wa-btn:hover {
   background: var(--accent-2);
 }
 

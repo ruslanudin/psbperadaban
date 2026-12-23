@@ -85,46 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ============================================================
-     REGISTRATION API
-     ============================================================ */
-  const registrationForm = document.getElementById('registrationForm');
-  if (registrationForm) {
-    registrationForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      const status = document.getElementById('registrationStatus');
-      const originalText = btn.innerHTML;
-
-      btn.innerHTML = 'Menyimpan data...';
-      btn.disabled = true;
-      btn.style.opacity = '0.7';
-      status.textContent = '';
-      status.className = 'form-status';
-
-      try {
-        const response = await fetch('/api/registrations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.message || 'Pendaftaran gagal disimpan.');
-
-        status.className = 'form-status is-success';
-        status.textContent = `Pendaftaran berhasil. Nomor pendaftaran Anda: ${result.registration.id}`;
-        e.target.reset();
-      } catch (error) {
-        status.className = 'form-status is-error';
-        status.textContent = error.message || 'Server tidak dapat dihubungi. Silakan coba lagi.';
-      } finally {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-        btn.style.opacity = '1';
-      }
-    });
-  }
-
-  /* ============================================================
      CHATBOT LOGIC
      ============================================================ */
   const chatWidget = document.getElementById('chatWidget');

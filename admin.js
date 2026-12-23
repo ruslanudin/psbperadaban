@@ -386,7 +386,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       kartu_keluarga: 'Kartu Keluarga',
       ktp_ayah: 'KTP Ayah',
       ktp_ibu: 'KTP Ibu',
-      akta_kelahiran: 'Akta kelahiran'
+      akta_kelahiran: 'Akta kelahiran',
+      rapor: 'Rapor',
+      ijazah: 'Ijazah',
+      bukti_transfer: 'Bukti transfer'
     }[type] || type;
   }
 });
