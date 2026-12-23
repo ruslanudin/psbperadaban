@@ -1,0 +1,346 @@
+/* ============================================================
+   PREMIUM LANDING PAGE
+   Dimuat setelah style.css, hanya di index.html.
+   Navy pekat, emas, gading, dan judul serif.
+   ============================================================ */
+:root {
+  --bg: #f8f6f0;           /* gading lembut */
+  --bg-soft: #ffffff;
+  --navy-deep: #061a33;
+  --gold-1: #f3cf73;
+  --gold-2: #e2a82c;
+  --gold-3: #b9831a;
+  --gold-grad: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --shadow-lg: 0 30px 70px rgba(6, 26, 51, 0.16);
+}
+
+.hero h1,
+.section__head h2,
+.cta-block h2,
+.form-header h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Tombol ---------- */
+.btn--primary,
+.btn--accent {
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+  box-shadow: 0 10px 26px rgba(226, 168, 44, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn--primary:hover,
+.btn--accent:hover {
+  background: var(--gold-grad);
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(226, 168, 44, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn--lg { padding: 15px 30px; font-size: 15px; }
+
+/* ---------- Navigasi ---------- */
+.nav { background: rgba(255, 255, 255, 0.92); }
+.nav.is-scrolled { box-shadow: 0 6px 24px rgba(6, 26, 51, 0.06); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 96px 0 168px;
+  color: #fff;
+  isolation: isolate;
+}
+.hero__bg {
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 10%, rgba(226, 168, 44, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(52, 104, 168, 0.35), transparent 65%),
+    linear-gradient(160deg, #0b2f57 0%, var(--navy-deep) 70%);
+}
+.hero__pattern {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><path d='M40 4 L47 33 L76 40 L47 47 L40 76 L33 47 L4 40 L33 33 Z' fill='none' stroke='rgba(243,207,115,0.10)' stroke-width='1'/></svg>");
+  mask-image: radial-gradient(ellipse 90% 90% at 70% 30%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 70% 30%, black 20%, transparent 75%);
+}
+.hero::after {
+  /* garis emas tipis di bawah hero */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 207, 115, 0.6), transparent);
+}
+.hero .eyebrow {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(243, 207, 115, 0.35);
+  color: var(--gold-1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(40px, 5.6vw, 66px);
+  line-height: 1.08;
+}
+.hero h1 em {
+  font-style: italic;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+.hero h1 em::after { display: none; }
+.hero .lede {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  max-width: 560px;
+}
+.hero .btn--ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.hero .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-1);
+}
+.hero__trust {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.82);
+}
+.hero__trust li::before {
+  background: rgba(243, 207, 115, 0.16);
+  color: var(--gold-1);
+}
+
+/* Kartu hitung mundur: kaca gelap berbingkai emas */
+.hero__card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(243, 207, 115, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 32px;
+}
+.hero__card::before {
+  height: 3px;
+  left: 32px; right: 32px; top: 0;
+  border-radius: 0 0 3px 3px;
+  background: var(--gold-grad);
+}
+.card-status {
+  background: rgba(243, 207, 115, 0.14);
+  color: var(--gold-1);
+}
+.card-status .dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+}
+.cd-item {
+  background: rgba(6, 26, 51, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cd-item strong {
+  font-family: var(--serif);
+  font-size: 30px;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cd-item span { color: rgba(255, 255, 255, 0.6); }
+.card-meta {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.card-meta span { color: rgba(255, 255, 255, 0.55); }
+.card-meta strong { color: #fff; }
+
+/* ---------- Angka (melayang di atas hero) ---------- */
+.stats {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  margin-top: -88px;
+}
+.stats__inner {
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid rgba(226, 168, 44, 0.22);
+  box-shadow: var(--shadow-lg);
+  padding: 34px 12px;
+  max-width: calc(var(--container) - 48px);
+}
+.stats strong {
+  font-family: var(--serif);
+  font-size: 40px;
+  color: var(--primary);
+}
+.stats span {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+/* ---------- Kepala section ---------- */
+.section { padding: 112px 0; }
+.section__head .eyebrow {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--gold-3);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 12px;
+}
+.section__head .eyebrow::before,
+.section__head .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, var(--gold-2));
+  box-shadow: none;
+  animation: none;
+}
+.section__head .eyebrow::after { background: linear-gradient(90deg, var(--gold-2), transparent); }
+.section__head h2 {
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.12;
+}
+.section__head p { font-size: 16.5px; }
+
+/* ---------- Kartu program ---------- */
+.program {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(10, 42, 78, 0.07);
+  box-shadow: 0 2px 10px rgba(6, 26, 51, 0.04);
+  padding: 32px 26px;
+}
+.program::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: var(--gold-grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.program:hover::before { transform: scaleX(1); }
+.program:hover { border-color: rgba(226, 168, 44, 0.35); box-shadow: var(--shadow-md); }
+.program__icon {
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #0e3765, var(--navy-deep));
+  color: var(--gold-1);
+  box-shadow: 0 10px 22px rgba(6, 26, 51, 0.22);
+}
+.program h3 { font-size: 19px; }
+
+/* ---------- Kartu info (fasilitas, syarat, biaya) ---------- */
+.wave {
+  border-color: rgba(10, 42, 78, 0.07);
+  box-shadow: 0 2px 10px rgba(6, 26, 51, 0.04);
+}
+.wave__tag {
+  background: rgba(226, 168, 44, 0.12);
+  color: var(--gold-3);
+}
+.wave--active { border-color: rgba(226, 168, 44, 0.55); }
+.wave--active .wave__tag {
+  background: var(--primary);
+  color: var(--gold-1);
+}
+.wave h3 { font-family: var(--serif); font-size: 23px; }
+
+/* ---------- Langkah dan jadwal ---------- */
+.timeline-dot {
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+  font-family: var(--serif);
+}
+.selection-step--active .selection-step__marker {
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+}
+
+/* ---------- Portal pendaftaran ---------- */
+.form-section {
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(226, 168, 44, 0.16), transparent 60%),
+    linear-gradient(160deg, #0b2f57 0%, var(--navy-deep) 80%);
+}
+.form-container {
+  border-top: 3px solid var(--gold-2);
+}
+
+/* ---------- FAQ ---------- */
+.faq details {
+  background: #fff;
+  border: 1px solid rgba(10, 42, 78, 0.07);
+  border-radius: 14px;
+  padding: 0 22px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(6, 26, 51, 0.03);
+}
+.faq details[open] { border-color: rgba(226, 168, 44, 0.4); }
+
+/* ---------- Ajakan akhir ---------- */
+.cta-block {
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 0%, rgba(226, 168, 44, 0.22), transparent 65%),
+    linear-gradient(160deg, #0b2f57 0%, var(--navy-deep) 80%);
+  border: 1px solid rgba(243, 207, 115, 0.25);
+  padding: 88px 48px;
+}
+.cta-block h2 em {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--navy-deep);
+  border-top: 0;
+  box-shadow: inset 0 3px 0 0 var(--gold-2);
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 1024px) {
+  .hero { padding: 72px 0 152px; }
+}
+@media (max-width: 768px) {
+  .hero { padding: 48px 0 128px; }
+  .hero h1 { font-size: clamp(34px, 9vw, 44px); }
+  .hero .lede { font-size: 15.5px; }
+  .hero__card { padding: 24px; }
+  .cd-item strong { font-size: 24px; }
+  .stats { margin-top: -72px; }
+  .stats__inner {
+    margin: 0 16px;
+    width: auto;
+    padding: 26px 8px;
+  }
+  .stats strong { font-size: 32px; }
+  .section { padding: 72px 0; }
+  .cta-block { padding: 60px 24px; }
+}
+
+/* Peramban lama tanpa teks bergradien: pakai emas polos */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero h1 em,
+  .cd-item strong,
+  .cta-block h2 em {
+    background: none;
+    color: var(--gold-1);
+  }
+}
