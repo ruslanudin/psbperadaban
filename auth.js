@@ -54,12 +54,22 @@ document.addEventListener('DOMContentLoaded', () => {
     emailLabel.firstChild.textContent = signup ? 'Email aktif' : 'Email';
     submit.textContent = signup ? 'Daftar Sekarang' : 'Masuk';
     forgotPassword.hidden = signup;
-    googleAuth.textContent = signup ? 'Daftar dengan Google' : 'Lanjut dengan Google';
+    const googleLabel = document.getElementById('googleAuthLabel');
+    if (googleLabel) googleLabel.textContent = signup ? 'Daftar dengan Google' : 'Lanjut dengan Google';
+    else googleAuth.textContent = signup ? 'Daftar dengan Google' : 'Lanjut dengan Google';
+    const passwordInput = document.getElementById('password');
+    passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
+    const passwordHint = document.getElementById('passwordHint');
+    if (passwordHint) passwordHint.hidden = !signup;
     authSwitch.innerHTML = signup
       ? 'Sudah punya akun? <button type="button" data-switch="login">Login di sini</button>'
       : 'Belum punya akun? <button type="button" data-switch="signup">Daftar sekarang</button>';
     authSwitch.querySelector('button').addEventListener('click', event => setMode(event.target.dataset.switch));
-    document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.toggle('is-active', tab.dataset.mode === mode));
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.classList.toggle('is-active', tab.dataset.mode === mode);
+      tab.setAttribute('aria-pressed', String(tab.dataset.mode === mode));
+    });
+    document.title = signup ? 'Daftar Akun — PSB Pesantren Peradaban' : 'Masuk — PSB Pesantren Peradaban';
   }
 
   document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
