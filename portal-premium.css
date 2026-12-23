@@ -374,6 +374,7 @@
 .status-stepper { gap: 8px; }
 .status-step { padding: 8px 12px; border-radius: 999px; font-weight: 600; }
 .status-step.is-current { background: var(--gold-grad); color: var(--navy-deep); }
+.status-summary:empty, .status-message:empty, .status-stepper:empty { display: none; }
 .status-summary { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(10, 42, 78, 0.06); }
 
 .document-row {
@@ -403,8 +404,13 @@
 @media (max-width: 768px) {
   .applicant-portal .portal-shell { width: min(100% - 24px, 1120px); padding-top: 12px; }
   .applicant-portal .portal-header { flex-direction: column; padding: 22px 20px; border-radius: 20px; }
-  .applicant-portal #logout { position: absolute; top: 18px; right: 16px; min-height: 38px; padding: 8px 14px; }
+  .applicant-portal .portal-header > div { width: 100%; min-width: 0; }
+  .applicant-portal .portal-brand { padding-right: 96px; }
+  .applicant-portal .portal-brand img { width: 40px; height: 40px; }
+  .applicant-portal .portal-header .btn#logout { position: absolute; top: 20px; right: 16px; width: auto; min-height: 38px; padding: 8px 16px; }
+  .applicant-portal .portal-contact { box-sizing: border-box; width: 100%; max-width: none; }
   .applicant-portal .portal-contact > div { flex-direction: column; }
+  .applicant-portal .portal-contact .btn { width: 100%; }
   .applicant-portal .portal-card { padding: 22px 18px; border-radius: 18px; }
   .portal-form { grid-template-columns: 1fr; }
   .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
