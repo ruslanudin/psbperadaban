@@ -10,6 +10,7 @@
   --gold-1: #f3cf73;
   --gold-2: #e2a82c;
   --gold-3: #b9831a;
+  --gold-text: #8f6510;
   --gold-grad: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --shadow-lg: 0 30px 70px rgba(6, 26, 51, 0.16);
@@ -361,7 +362,7 @@
 :focus-visible { outline: 3px solid rgba(226, 168, 44, 0.7); outline-offset: 3px; }
 
 /* Tautan ke halaman fasilitas situs utama */
-.wave__link { display: inline-block; margin-top: 16px; color: #b8860b; font-weight: 600; font-size: 14px; text-decoration: none; }
+.wave__link { display: inline-block; margin-top: 16px; color: var(--gold-text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .wave__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Foto asli di bagian Fasilitas ---------- */
@@ -373,7 +374,7 @@
 .photo-mosaic__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 14px; color: #fff; font-size: 14px; font-weight: 600; background: linear-gradient(to top, rgba(6, 26, 51, 0.82), transparent); }
 .photo-mosaic__item--main figcaption { font-size: 16px; padding: 40px 22px 18px; }
 .photo-mosaic__more { margin: 0 0 36px; text-align: right; }
-.photo-mosaic__more a { color: #b8860b; font-weight: 600; font-size: 14px; text-decoration: none; }
+.photo-mosaic__more a { color: var(--gold-text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .photo-mosaic__more a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 768px) {
   .photo-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; gap: 10px; }
