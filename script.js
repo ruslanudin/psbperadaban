@@ -131,10 +131,18 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     program: {
-      answer: "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House.",
+      answer: "Program tersedia: SMP dan SMA (Boarding). Keunggulan meliputi Kurikulum Merdeka, kurikulum pesantren, Tahfidz Al-Qur'an, project-based learning, riset sains, magang, dan smart school.<br><br>Fasilitas meliputi asrama putra-putri, kelas modern, perpustakaan, laboratorium, olahraga, klinik/UKS, kantin, internet, dan Guest House. Foto fasilitasnya bisa dilihat di <a class=\"chat-link\" href=\"https://pesantrenperadaban.my.id/pages/fasilitas.html\" target=\"_blank\" rel=\"noopener noreferrer\">halaman Fasilitas Pesantren Peradaban</a>.",
       followUps: [
+        { id: 'fasilitas', text: 'Fasilitas apa saja yang ada?' },
         { id: 'asrama', text: 'Apakah santri wajib tinggal di asrama?' },
         { id: 'jenjang', text: 'Jenjang apa saja yang tersedia?' }
+      ]
+    },
+    fasilitas: {
+      answer: 'Fasilitas Pesantren Peradaban di Cintabodas, Culamega meliputi gedung sekolah dan asrama ikhwan, ruang kelas berproyektor, laboratorium komputer, lapangan serba guna, musholla ikhwan dan akhwat, asrama akhwat yang terpisah, guest house untuk tamu dan wali santri, serta area agrobisnis.<br><br>Foto dan penjelasan lengkapnya ada di <a class="chat-link" href="https://pesantrenperadaban.my.id/pages/fasilitas.html" target="_blank" rel="noopener noreferrer">halaman Fasilitas Pesantren Peradaban</a>.',
+      followUps: [
+        { id: 'asrama', text: 'Apakah santri wajib tinggal di asrama?' },
+        { id: 'wa', text: 'Jadwalkan kunjungan via WhatsApp', isWA: true }
       ]
     },
     beasiswa: {
@@ -158,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
       followUps: [{ id: 'wa', text: 'Tanya admin melalui WhatsApp', isWA: true }]
     },
     asrama: {
-      answer: 'Ya, <b>semua santri wajib tinggal di lingkungan pesantren</b> selama mengikuti pendidikan. Ketentuan ini mendukung pembinaan adab, kemandirian, tahfidz, dan kegiatan belajar santri. Pesantren menyediakan asrama putra dan putri beserta ruang belajar, sarana olahraga, klinik/UKS, kantin, dapur umum, dan internet.',
+      answer: 'Ya, <b>semua santri wajib tinggal di lingkungan pesantren</b> selama mengikuti pendidikan. Ketentuan ini mendukung pembinaan adab, kemandirian, tahfidz, dan kegiatan belajar santri. Pesantren menyediakan asrama putra dan putri beserta ruang belajar, sarana olahraga, klinik/UKS, kantin, dapur umum, dan internet. Foto asrama dan fasilitas lainnya ada di <a class="chat-link" href="https://pesantrenperadaban.my.id/pages/fasilitas.html" target="_blank" rel="noopener noreferrer">halaman Fasilitas Pesantren Peradaban</a>.',
       followUps: [{ id: 'program', text: 'Lihat program dan fasilitas' }]
     },
     jenjang: {
@@ -244,7 +252,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { id: 'biaya', keywords: ['biaya', 'spp', 'wakaf', 'infaq beras', 'uang sekolah'] },
       { id: 'syarat', keywords: ['syarat', 'dokumen', 'berkas', 'rapor', 'akta', 'kartu keluarga', 'kk'] },
       { id: 'alur', keywords: ['alur', 'cara daftar', 'cara mendaftar', 'pendaftaran'] },
-      { id: 'program', keywords: ['program', 'fasilitas', 'jenjang'] },
+      { id: 'fasilitas', keywords: ['fasilitas', 'sarana', 'prasarana', 'gedung', 'musholla', 'mushola', 'masjid', 'kamar', 'laboratorium', 'lab komputer', 'lapangan', 'ruang kelas', 'guest house', 'penginapan', 'foto pesantren', 'kondisi pesantren', 'lingkungan pesantren'] },
+      { id: 'program', keywords: ['program', 'jenjang'] },
       { id: 'beasiswa', keywords: ['beasiswa', 'kip', 'baznas'] },
       { id: 'tes', keywords: ['tes', 'ujian', 'asesmen', 'seleksi'] },
       { id: 'status', keywords: ['status pendaftaran', 'hasil seleksi', 'pengumuman'] }
