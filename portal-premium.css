@@ -425,3 +425,45 @@
 
 /* Garis pemisah tidak tampil bila tombol kirim belum tersedia */
 .portal-verification-actions:not(:has(> :not([hidden]))) { display: none; }
+
+/* ---------- Formulir per langkah ---------- */
+.is-step-hidden { display: none !important; }
+.portal-form.is-stepped .form-section-title { margin-top: 4px; padding-top: 0; border-top: 0; }
+.form-steps { margin: 0 0 20px; padding: 16px 18px; border-radius: 16px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgba(226, 168, 44, 0.3); }
+.form-steps__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; color: var(--primary); }
+.form-steps__count { font-size: 14px; }
+.form-steps__saved { color: #1f7a4d; font-size: 12px; font-weight: 600; }
+.form-steps__saved:empty { display: none; }
+.form-steps__bar { height: 6px; margin: 10px 0 12px; border-radius: 999px; background: rgba(10, 42, 78, 0.08); overflow: hidden; }
+.form-steps__bar span { display: block; height: 100%; border-radius: inherit; background: var(--gold-grad); transition: width .3s ease; }
+.form-steps__list { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.form-steps__list::-webkit-scrollbar { display: none; }
+.form-steps__list button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border: 1px solid rgba(10, 42, 78, 0.12); border-radius: 999px; background: #fff; color: var(--ink-2); font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.form-steps__list button span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(10, 42, 78, 0.08); color: var(--primary); font-weight: 700; font-size: 11px; }
+.form-steps__list button em { font-style: normal; }
+.form-steps__list button.is-done span { background: #1f7a4d; color: #fff; }
+.form-steps__list button.is-current { border-color: var(--gold-2); color: var(--primary); font-weight: 600; }
+.form-steps__list button.is-current span { background: var(--gold-grad); color: var(--navy-deep); }
+.form-steps__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.form-steps__nav .btn { min-height: 48px; padding: 0 22px; }
+.form-steps__nav [data-nav="next"] { margin-left: auto; }
+.form-summary:empty { display: none; }
+.form-summary { margin: 0 0 18px; }
+.form-summary__intro { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.form-summary__block { margin: 0 0 12px; padding: 14px 16px; border: 1px solid rgba(10, 42, 78, 0.1); border-radius: 14px; background: #fcfbf8; }
+.form-summary__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--primary); }
+.form-summary__edit { border: 0; background: none; color: #b8860b; font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
+.form-summary dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px 12px; margin: 0; font-size: 13px; }
+.form-summary dt { color: var(--ink-2); }
+.form-summary dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.form-summary dd.is-empty { color: #b42318; font-weight: 500; }
+@media (max-width: 768px) {
+  .form-steps { padding: 14px; }
+  .form-steps__list button em { display: none; }
+  .form-steps__list button { padding: 4px; }
+  .form-steps__list button.is-current em { display: inline; }
+  .form-steps__list button.is-current { padding-right: 10px; }
+  .form-steps__nav .btn { flex: 1; padding: 0 12px; }
+  .form-summary dl { grid-template-columns: 1fr; gap: 2px; }
+  .form-summary dd { margin-bottom: 8px; }
+}
