@@ -6,32 +6,51 @@
   <title>Login & Registrasi — PSB Pesantren Peradaban</title>
   <link rel="icon" type="image/jpeg" href="faviconpp.jpg">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="portal-premium.css">
 </head>
-<body class="portal-page">
-  <main class="auth-shell">
-    <a class="portal-brand" href="index.html"><img src="logopp.png" alt="Logo Pesantren Peradaban"><span>Portal PSB</span></a>
+<body class="portal-page auth-page">
+  <main class="auth-layout">
+    <aside class="auth-aside" aria-label="Tentang portal PSB">
+      <a class="auth-aside__brand" href="index.html"><img src="logo-192.webp" alt="" width="44" height="44"><span><strong>Pesantren Peradaban</strong><small>Portal Penerimaan Santri Baru</small></span></a>
+      <div class="auth-aside__body">
+        <span class="auth-aside__eyebrow">PSB 2027/2028 · SMP &amp; SMA</span>
+        <h2>Satu langkah menuju generasi <em>beradab</em>.</h2>
+        <p>Daftar dari rumah, unggah berkas, lalu pantau hasil seleksi di satu tempat.</p>
+        <ol class="auth-steps">
+          <li><span>1</span><div><strong>Buat akun</strong><small>Cukup email dan nomor WhatsApp aktif.</small></div></li>
+          <li><span>2</span><div><strong>Isi formulir &amp; unggah berkas</strong><small>Bisa disimpan sebagai draft kapan saja.</small></div></li>
+          <li><span>3</span><div><strong>Pantau verifikasi &amp; ujian</strong><small>Status dan jadwal tampil di portal.</small></div></li>
+        </ol>
+      </div>
+      <p class="auth-aside__foot"><span class="auth-pill">Pendaftaran gratis</span> Butuh bantuan? <a href="https://wa.me/6285210738001?text=Assalamu%27alaikum%2C%20saya%20butuh%20bantuan%20mendaftar%20di%20portal%20PSB." target="_blank" rel="noopener noreferrer">Chat admin</a></p>
+    </aside>
+    <div class="auth-main">
     <section class="auth-card">
-      <div class="auth-tabs">
-        <button class="auth-tab is-active" data-mode="login">Masuk</button>
-        <button class="auth-tab" data-mode="signup">Daftar Akun</button>
+      <div class="auth-tabs" role="group" aria-label="Pilih masuk atau daftar">
+        <button class="auth-tab is-active" type="button" data-mode="login">Masuk</button>
+        <button class="auth-tab" type="button" data-mode="signup">Daftar Akun</button>
       </div>
       <h1 id="authTitle">Masuk ke Portal PSB</h1>
       <p id="authDescription">Pantau proses pendaftaran santri Anda melalui portal resmi.</p>
       <form id="authForm">
         <label id="nameField" hidden>Nama lengkap<input id="fullName" type="text" autocomplete="name"></label>
-        <label id="phoneField" hidden>Nomor WhatsApp aktif<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"></label>
-        <label id="emailLabel">Email<input id="email" type="email" autocomplete="email" required></label>
-        <label>Password<input id="password" type="password" minlength="6" autocomplete="current-password" required></label>
+        <label id="phoneField" hidden>Nomor WhatsApp aktif<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890"><small class="field-hint">Dipakai panitia hanya untuk menindaklanjuti pendaftaran.</small></label>
+        <label id="emailLabel">Email<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" required></label>
+        <label>Password<span class="password-field"><input id="password" type="password" minlength="6" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small class="field-hint" id="passwordHint" hidden>Minimal 6 karakter.</small></label>
         <button class="auth-forgot" id="forgotPassword" type="button">Lupa password?</button>
         <button class="btn btn--primary btn--block" type="submit" id="authSubmit">Masuk</button>
       </form>
       <div class="auth-divider"><span>atau</span></div>
-      <button class="google-auth btn btn--ghost btn--block" type="button" id="googleAuth">Lanjut dengan Google</button>
+      <button class="google-auth btn btn--ghost btn--block" type="button" id="googleAuth"><svg class="google-auth__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg><span id="googleAuthLabel">Lanjut dengan Google</span></button>
       <p class="auth-switch" id="authSwitch"></p>
       <p class="portal-status" id="authStatus" role="status"></p>
       <a class="portal-back" href="index.html">← Kembali ke halaman utama</a>
     </section>
+    </div>
   </main>
   <dialog class="registration-notice" id="authNotice" aria-labelledby="authNoticeTitle" aria-describedby="authNoticeMessage">
     <div class="registration-notice__content">
@@ -41,6 +60,6 @@
     </div>
   </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="auth.js?v=20261105-1"></script>
+  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="ui.js?v=20261223"></script><script src="auth.js?v=20261223"></script>
 </body>
 </html>

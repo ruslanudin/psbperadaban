@@ -1,0 +1,403 @@
+/* ============================================================
+   PORTAL PREMIUM
+   Dimuat setelah portal.css di auth.html, reset-password.html
+   dan portal.html. Halaman admin tidak memakai file ini.
+   ============================================================ */
+:root {
+  --navy-deep: #061a33;
+  --gold-1: #f3cf73;
+  --gold-2: #e2a82c;
+  --gold-3: #b9831a;
+  --gold-grad: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --ivory: #f8f6f0;
+}
+
+.portal-page { background: var(--ivory); font-family: "Poppins", system-ui, -apple-system, sans-serif; }
+.portal-page :focus-visible { outline: 3px solid rgba(226, 168, 44, 0.65); outline-offset: 2px; }
+
+/* ---------- Tombol ---------- */
+.portal-page .btn--primary,
+.portal-page .btn--gold {
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(226, 168, 44, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.portal-page .btn--primary:hover,
+.portal-page .btn--gold:hover {
+  background: var(--gold-grad);
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+.portal-page .btn { min-height: 48px; }
+.portal-page .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+
+/* ---------- Kolom isian ---------- */
+.auth-card input,
+.portal-form input,
+.portal-form select,
+.portal-form textarea {
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1.5px solid rgba(10, 42, 78, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px; /* 16px mencegah zoom otomatis di iPhone */
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.portal-form textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+.auth-card input:hover,
+.portal-form input:hover,
+.portal-form select:hover,
+.portal-form textarea:hover { border-color: rgba(10, 42, 78, 0.28); }
+.auth-card input:focus,
+.portal-form input:focus,
+.portal-form select:focus,
+.portal-form textarea:focus {
+  outline: none;
+  border-color: var(--gold-2);
+  box-shadow: 0 0 0 4px rgba(226, 168, 44, 0.18);
+}
+.portal-form input:disabled,
+.portal-form select:disabled,
+.portal-form textarea:disabled { background: #f3f4f6; color: var(--ink-2); cursor: not-allowed; }
+.auth-card input::placeholder,
+.portal-form input::placeholder { color: #9aa6b5; }
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 400;
+}
+.field-hint[hidden] { display: none; }
+.auth-card #phoneField:not([hidden])::after { content: none; display: none; }
+
+/* Tombol lihat password */
+.password-field { position: relative; display: block; margin-top: 7px; }
+.password-field input { margin-top: 0; padding-right: 52px; }
+.password-toggle {
+  position: absolute;
+  top: 50%; right: 6px;
+  transform: translateY(-50%);
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 10px;
+  background: transparent;
+  color: var(--ink-3);
+}
+.password-toggle:hover { background: rgba(10, 42, 78, 0.06); color: var(--primary); }
+.password-toggle.is-on { color: var(--gold-3); }
+
+/* ============================================================
+   HALAMAN MASUK / DAFTAR / RESET
+   ============================================================ */
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.auth-aside {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px clamp(32px, 5vw, 72px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 0%, rgba(226, 168, 44, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(52, 104, 168, 0.35), transparent 65%),
+    linear-gradient(160deg, #0b2f57 0%, var(--navy-deep) 75%);
+  isolation: isolate;
+}
+.auth-aside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><path d='M40 4 L47 33 L76 40 L47 47 L40 76 L33 47 L4 40 L33 33 Z' fill='none' stroke='rgba(243,207,115,0.10)' stroke-width='1'/></svg>");
+  mask-image: radial-gradient(ellipse 90% 90% at 60% 40%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 60% 40%, black 20%, transparent 80%);
+}
+.auth-aside__brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; }
+.auth-aside__brand img { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 3px; object-fit: contain; }
+.auth-aside__brand span { display: flex; flex-direction: column; line-height: 1.2; }
+.auth-aside__brand strong { font-size: 16px; font-weight: 700; }
+.auth-aside__brand small { font-size: 12px; color: rgba(255, 255, 255, 0.65); }
+.auth-aside__eyebrow {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid rgba(243, 207, 115, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.auth-aside h2 {
+  margin: 20px 0 14px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 520px;
+}
+.auth-aside h2 em {
+  font-style: italic;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.auth-aside__body > p { margin: 0; max-width: 460px; color: rgba(255, 255, 255, 0.76); font-size: 15.5px; line-height: 1.7; }
+.auth-steps { display: grid; gap: 14px; margin-top: 32px; max-width: 460px; }
+.auth-steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.auth-steps li > span {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.auth-steps strong { display: block; font-size: 14.5px; }
+.auth-steps small { display: block; margin-top: 2px; color: rgba(255, 255, 255, 0.65); font-size: 12.5px; }
+.auth-aside__foot { margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 13px; }
+.auth-aside__foot a { color: var(--gold-1); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.auth-pill {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+.auth-page .auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 36px 32px;
+  border: 1px solid rgba(10, 42, 78, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(6, 26, 51, 0.10);
+}
+.auth-page .auth-card h1 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.auth-page .auth-card > p { color: var(--ink-2); }
+
+/* Pilihan Masuk / Daftar sebagai tombol segmen */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 28px;
+  border: 0;
+  border-radius: 14px;
+  background: #f1efe8;
+}
+.auth-tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.auth-tab.is-active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 10px rgba(6, 26, 51, 0.08);
+  border-bottom-color: transparent;
+}
+.auth-card label { margin-bottom: 18px; }
+.auth-forgot { margin: -6px 0 20px auto; text-decoration: none; color: var(--gold-3); }
+.auth-forgot:hover { text-decoration: underline; }
+.google-auth {
+  gap: 10px;
+  border: 1.5px solid rgba(10, 42, 78, 0.14);
+  background: #fff;
+}
+.google-auth:hover { background: #fafafa; border-color: rgba(10, 42, 78, 0.3); }
+.google-auth__icon { flex: 0 0 auto; }
+.auth-switch { margin: 18px 0 0; }
+.auth-switch button { color: var(--gold-3); }
+.auth-page .portal-status:empty { min-height: 0; margin: 8px 0; }
+.auth-page .portal-back { display: inline-block; margin-top: 6px; color: var(--ink-2); }
+.auth-page .portal-back:hover { color: var(--primary); }
+
+/* Kotak pesan */
+.registration-notice { border-radius: 20px; box-shadow: 0 40px 90px rgba(6, 26, 51, 0.3); }
+.registration-notice::backdrop { background: rgba(6, 26, 51, 0.55); backdrop-filter: blur(3px); }
+.registration-notice__content { padding: 32px; border-top: 4px solid var(--gold-2); }
+.registration-notice.is-error .registration-notice__content { border-top-color: var(--danger); }
+.registration-notice__content h2 { font-family: var(--serif); font-size: 22px; }
+
+@media (max-width: 900px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-aside { gap: 18px; padding: 24px 20px 72px; }
+  .auth-aside h2 { font-size: 28px; margin: 14px 0 8px; }
+  .auth-aside__body > p { font-size: 14px; }
+  .auth-steps, .auth-aside__foot { display: none; }
+  .auth-main { align-items: flex-start; padding: 0 16px 40px; margin-top: -48px; }
+  .auth-page .auth-card { padding: 28px 22px 24px; border-radius: 20px; }
+  .auth-page .auth-card h1 { font-size: 26px; }
+}
+
+/* ============================================================
+   PORTAL PENDAFTAR
+   ============================================================ */
+.applicant-portal .portal-shell { padding-top: 24px; }
+.applicant-portal .portal-header {
+  position: relative;
+  overflow: hidden;
+  align-items: flex-start;
+  padding: 28px 32px;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(226, 168, 44, 0.22), transparent 60%),
+    linear-gradient(160deg, #0b2f57 0%, var(--navy-deep) 80%);
+  box-shadow: 0 24px 60px rgba(6, 26, 51, 0.18);
+}
+.applicant-portal .portal-brand { color: #fff; margin-bottom: 16px; }
+.applicant-portal .portal-brand img { padding: 3px; }
+.applicant-portal .portal-header h1 {
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 700;
+}
+.applicant-portal .portal-header p { color: rgba(255, 255, 255, 0.7); }
+.applicant-portal #logout {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  min-height: 42px;
+}
+.applicant-portal #logout:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--gold-1); }
+.applicant-portal .portal-contact {
+  border: 1px solid rgba(243, 207, 115, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+}
+.applicant-portal .portal-contact input { min-height: 46px; font-size: 16px; border-radius: 10px; }
+
+.applicant-portal .portal-grid { align-items: start; }
+.applicant-portal .portal-card {
+  border: 1px solid rgba(10, 42, 78, 0.06);
+  border-radius: 22px;
+  box-shadow: 0 16px 44px rgba(6, 26, 51, 0.07);
+}
+.applicant-portal .portal-card h2 { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+.applicant-portal #documentsPanel { position: sticky; top: 20px; }
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(10, 42, 78, 0.08);
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.form-section-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-section-title span {
+  width: 28px; height: 28px;
+  flex: 0 0 28px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--navy-deep);
+  font-family: var(--serif);
+  font-size: 13px;
+}
+.portal-form label { margin-bottom: 18px; }
+.portal-form .choice-option {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(10, 42, 78, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.portal-form .choice-option:has(input:checked) { border-color: var(--gold-2); background: #fffaf0; color: var(--primary); font-weight: 600; }
+.portal-form .choice-option input { accent-color: var(--gold-3); width: 18px; height: 18px; min-height: 0; }
+.payment-note { border: 1px solid rgba(226, 168, 44, 0.35); background: #fffaf0; border-radius: 14px; }
+
+.status-stepper { gap: 8px; }
+.status-step { padding: 8px 12px; border-radius: 999px; font-weight: 600; }
+.status-step.is-current { background: var(--gold-grad); color: var(--navy-deep); }
+.status-summary { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(10, 42, 78, 0.06); }
+
+.document-row {
+  padding: 16px;
+  border: 1.5px dashed rgba(10, 42, 78, 0.16);
+  border-radius: 14px;
+  background: #fcfbf8;
+  transition: border-color .18s var(--ease), background .18s var(--ease);
+}
+.document-row:hover { border-color: rgba(226, 168, 44, 0.6); background: #fffaf0; }
+.document-row input[type="file"] { width: 100%; margin: 8px 0 6px; font-size: 13px; }
+.document-row input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .applicant-portal #documentsPanel { position: static; }
+}
+@media (max-width: 768px) {
+  .applicant-portal .portal-shell { width: min(100% - 24px, 1120px); padding-top: 12px; }
+  .applicant-portal .portal-header { flex-direction: column; padding: 22px 20px; border-radius: 20px; }
+  .applicant-portal #logout { position: absolute; top: 18px; right: 16px; min-height: 38px; padding: 8px 14px; }
+  .applicant-portal .portal-contact > div { flex-direction: column; }
+  .applicant-portal .portal-card { padding: 22px 18px; border-radius: 18px; }
+  .portal-form { grid-template-columns: 1fr; }
+  .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-page * { transition: none !important; }
+}

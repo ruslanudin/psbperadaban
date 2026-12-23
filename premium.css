@@ -344,3 +344,18 @@
     color: var(--gold-1);
   }
 }
+
+/* Tautan lewati navigasi untuk pengguna keyboard dan pembaca layar */
+.skip-link {
+  position: absolute;
+  left: 16px; top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--navy-deep);
+  color: #fff;
+  font-weight: 600;
+  transition: top .2s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid rgba(226, 168, 44, 0.7); outline-offset: 3px; }
