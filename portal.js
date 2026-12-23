@@ -82,6 +82,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   const addressRegionStatus = document.getElementById('addressRegionStatus');
   const regionApiBase = 'https://www.emsifa.com/api-wilayah-indonesia/api';
   const editableStatuses = ['draft', 'perlu_perbaikan'];
+  const portalSteps = typeof window.createPortalSteps === 'function' ? window.createPortalSteps(form) : null;
+  if (portalSteps) {
+    portalSteps.useStorage(user.id);
+    // Tampilkan langkah sejak awal agar formulir tidak sempat tampil memanjang.
+    portalSteps.setEnabled(!registration || editableStatuses.includes(registration.status));
+  }
+  // Isian yang tersimpan otomatis di perangkat dipakai bila lebih baru dari data di server.
+  const localDraft = portalSteps ? portalSteps.loadLocal() : null;
+  const useLocalDraft = Boolean(localDraft && localDraft.data && (!registration
+    || (editableStatuses.includes(registration.status) && localDraft.savedAt > Date.parse(registration.updated_at || 0))));
+  const regionSeed = useLocalDraft && (!registration || localDraft.data.provinsi) ? localDraft.data : (registration || {});
   const completedStageStatuses = new Set([
     'menunggu_pembayaran', 'pembayaran_diperiksa', 'pembayaran_lunas',
     'siap_ujian', 'sudah_ujian', 'lulus', 'tidak_lulus', 'cadangan',
@@ -159,10 +170,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     await loadRegionOptions(`${regionApiBase}/${endpoint}/${parentOption.dataset.regionId}.json`, childSelect, childPlaceholder, selectedValue);
   }
   async function initializeRegionFields() {
-    const savedProvince = registration ? registration.provinsi : '';
-    const savedRegency = registration ? registration.kabupaten_kota : '';
-    const savedDistrict = registration ? registration.kecamatan : '';
-    const savedVillage = registration ? registration.kelurahan : '';
+    const savedProvince = regionSeed.provinsi || '';
+    const savedRegency = regionSeed.kabupaten_kota || '';
+    const savedDistrict = regionSeed.kecamatan || '';
+    const savedVillage = regionSeed.kelurahan || '';
     try {
       await loadRegionOptions(`${regionApiBase}/provinces.json`, provinceSelect, 'Pilih provinsi', savedProvince);
       if (savedProvince) {
@@ -221,6 +232,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const editable = !registration || editableStatuses.includes(registration.status);
     const hideApplicationDetails = Boolean(registration && completedStageStatuses.has(registration.status));
     form.querySelectorAll('input, select, textarea, button').forEach(control => { control.disabled = !editable; });
+    if (portalSteps) portalSteps.setEnabled(editable && !hideApplicationDetails);
     form.hidden = hideApplicationDetails;
     documentsPanel.hidden = hideApplicationDetails;
     saveRegistration.hidden = !editable;
@@ -250,7 +262,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     form.elements.tempat_lahir.value = registration.tempat_lahir || birthInfo.place;
     form.elements.tanggal_lahir.value = registration.tanggal_lahir || birthInfo.date;
   }
+  if (useLocalDraft) {
+    Object.entries(localDraft.data).forEach(([key, value]) => {
+      const field = form.elements[key];
+      if (!field || ['provinsi', 'kabupaten_kota', 'kecamatan', 'kelurahan'].includes(key)) return;
+      // Isian kosong di perangkat tidak menimpa data yang sudah ada di server.
+      if (registration && (value == null || String(value).trim() === '')) return;
+      if (field instanceof RadioNodeList) { field.forEach(option => { option.checked = option.value === value; }); return; }
+      field.value = value ?? '';
+    });
+  }
   await initializeRegionFields();
+  if (useLocalDraft && portalSteps) {
+    portalSteps.setSaved('Melanjutkan isian yang tersimpan di perangkat ini');
+    if (Number.isInteger(localDraft.step)) portalSteps.goTo(localDraft.step, { focus: false });
+  }
   updateProgramPrompt();
 
   function getRegistrationValues() {
@@ -343,6 +369,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.checkValidity()) {
+      if (portalSteps) portalSteps.showFirstInvalid();
       form.reportValidity();
       showRegistrationNotice('Draft gagal disimpan. Lengkapi semua data wajib terlebih dahulu.', 'error');
       return;
@@ -367,6 +394,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     registration = result.data;
     saveRegistration.disabled = false;
+    if (portalSteps) { portalSteps.clearLocal(); portalSteps.setSaved('Tersimpan di server'); }
     showRegistrationNotice(`Draft berhasil disimpan. Nomor pendaftaran: ${registration.registration_number}`, 'success');
     renderStatus();
     renderDocuments();
@@ -378,6 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     if (!form.checkValidity()) {
+      if (portalSteps) portalSteps.showFirstInvalid();
       form.reportValidity();
       showRegistrationNotice('Verifikasi belum dapat dikirim. Lengkapi semua data wajib terlebih dahulu.', 'error');
       return;
@@ -759,6 +788,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   function getDocumentPath(type, file) {
     return `${user.id}/${registration.id}/${type}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+  }
+  if (portalSteps) {
+    // Saat pindah langkah, data yang sudah lengkap ikut tersimpan ke server bila draft sudah ada.
+    portalSteps.setStepSaver(async () => {
+      if (!registration || !editableStatuses.includes(registration.status) || !form.checkValidity()) return null;
+      const result = await client.from('registrations').update(getRegistrationValues()).eq('id', registration.id).select().single();
+      if (result.error) return null;
+      registration = result.data;
+      portalSteps.clearLocal();
+      return 'Tersimpan di server';
+    });
   }
   if (registration) {
     renderStatus();
