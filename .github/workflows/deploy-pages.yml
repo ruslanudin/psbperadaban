@@ -33,7 +33,6 @@ jobs:
         run: |
           mkdir _site
           cp CNAME *.html *.css *.png *.jpg *.webp _site/
-          cp -r foto _site/
           cp script.js ui.js auth.js portal.js admin.js reset-password.js supabase-config.js supabase-client.js _site/
 
       - name: Upload site artifact
